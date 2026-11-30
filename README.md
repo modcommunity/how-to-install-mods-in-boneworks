@@ -17,7 +17,7 @@ Our worked example is [Custom Maps](https://thunderstore.io/c/boneworks/p/Marana
     * [The Automated Installer](#the-automated-installer)
     * [The Manual Method](#the-manual-method)
 * [Installing Mods By Hand](#installing-mods-by-hand)
-* [Installing With The TMC App](#installing-with-the-tmc-app)
+    * [Installing With The GameSpice App (Experimental)](#installing-with-the-gamespice-app-experimental)
 * [Checking It Worked](#checking-it-worked)
 * [Running On Linux](#running-on-linux)
 * [Removing Mods](#removing-mods)
@@ -122,25 +122,44 @@ Some mods ship extra content alongside the `.dll`, such as map or model files. R
 
 **NOTE** - The `manifest.json`, `icon.png` and `README.md` in a Thunderstore zip are packaging files for the website. They do nothing in the `Mods` folder.
 
-## Installing With The TMC App
-Rounding out the list is our own tool. [The TMC App](https://moddingcommunity.com/tmc-app) is a mod manager and server browser we build, with one-click installs and **sandboxes**: named mod profiles per game, each with its own load order and deployment method, switchable without re-downloading a thing.
+### Installing With The GameSpice App (Experimental)
+There is another route, and it is ours. [**GameSpice**](https://gamespice.net) is our **open source** gaming platform (games, mods, servers and addons), and the [GameSpice App](https://gamespice.net/app) is its desktop home. It manages mods per game with **sandboxes**: named mod sets, each with its own load order and deploy method, switchable without re-downloading anything.
 
-**BONEWORKS is not in its supported games list yet.** Adding a game is four JSON files and no code, so it is a small job and MelonLoader games are squarely the kind of thing the plugin system is meant to cover.
+**It is experimental and only partly tested.** BONEWORKS is in its supported games list, but none of the per-game mod deployments have been verified yet, so use it **alongside** Gale, not instead of it. It is open source (GPL-3.0) at [github.com/gamespice-platform/app](https://github.com/gamespice-platform/app); bugs and requests go in [the issue tracker](https://github.com/gamespice-platform/app/issues).
 
-The honest bit: **the app is in very early development.** We say so in its README and we are saying so here. A lot of it is only partially tested, so treat it as something to try alongside Gale rather than as a replacement. If you do try it, please tell us what happened, because that is the most useful thing anyone can do for the project right now.
+**Install it**
 
-It is **open source** under GPL-3.0 at [github.com/modcommunity/tmc-app](https://github.com/modcommunity/tmc-app). Bugs and feature requests go in [the issue tracker](https://github.com/modcommunity/tmc-app/issues), pull requests are welcome, and the repository documents the per-game format if you want to add BONEWORKS support yourself.
-
-Installing it:
-
-* **Linux**: one line, no root and no package manager.
+* **Linux**: one line, no root.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/modcommunity/tmc-app/main/scripts/install.sh | sh
+curl -fsSL https://gamespice.net/install.sh | sh
 ```
 
-* **Windows**: the `setup.exe` or `setup.msi` from the [releases page](https://github.com/modcommunity/tmc-app/releases). There is a portable build too, though it does not register the launcher entry or the `tmc://` link handler.
+* **Windows**: `setup.exe` or `setup.msi` from the [releases page](https://github.com/gamespice-platform/app/releases). The portable build does not register the launcher or the `gs://` link handler.
 * **macOS**: the `.dmg` from the same releases page.
+
+**Add a mod**
+
+The app does not download from Thunderstore itself, so you fetch the file the way you normally would and hand it over.
+
+1. Download the mod archive from Thunderstore in your browser.
+2. In the app, **import** it by dragging it onto the window or using the import dialog. It lands in your library as a local mod and is placed where the rules for BONEWORKS say.
+
+![GameSpice App importing a downloaded mod archive](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-boneworks/main/images/gamespice-import-mod.webp)
+
+3. Open the imported mods list to enable, disable and reorder mods.
+
+![GameSpice App imported mods list](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-boneworks/main/images/gamespice-local-mods.webp)
+
+4. Put the mods in a sandbox to keep sets separate (for example a clean one and a modded one), then launch from the app.
+
+![GameSpice App sandboxes](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-boneworks/main/images/gamespice-sandboxes.webp)
+
+Already installed mods with Gale or r2modman? The app can **adopt** mods that are already in the game folder and read other managers' libraries, so you do not have to start over.
+
+![GameSpice App adopting existing mods](https://raw.githubusercontent.com/modcommunity/how-to-install-mods-in-boneworks/main/images/gamespice-adopt.webp)
+
+**Scope:** the app does not install MelonLoader for you, so set that up first as described above.
 
 ## Checking It Worked
 MelonLoader opens a console window next to the game on launch. During startup it prints its own version and then a line per mod as it loads them, with the mod name, version and author.
@@ -191,7 +210,7 @@ BONEWORKS modding is simple once you know it is MelonLoader rather than BepInEx,
 
 The one BONEWORKS-specific trap is cross-listed BONELAB packages. Check the dependency list before you install: ModThatIsNotMod means BONEWORKS, BoneLib means BONELAB.
 
-If you want to help with something, the [TMC App](https://github.com/modcommunity/tmc-app) is open source and early in development, and feedback on it is worth a great deal to us.
+If you want to help with something, the [GameSpice App](https://gamespice.net/app) is open source and experimental, and feedback on it is worth a great deal to us.
 
 ## See Also
 * [BONEWORKS on Thunderstore](https://thunderstore.io/c/boneworks/)
@@ -199,7 +218,7 @@ If you want to help with something, the [TMC App](https://github.com/modcommunit
 * [MelonLoader on GitHub](https://github.com/LavaGang/MelonLoader)
 * [BONEWORKS Modding Discord](https://discord.gg/mjmpUR8)
 * [BONEWORKS Wiki](https://boneworks.fandom.com/wiki/BONEWORKS_Wiki)
-* [TMC App](https://github.com/modcommunity/tmc-app)
+* [GameSpice App](https://gamespice.net/app)
 
 We keep this guide as current as we can, but MelonLoader and the mods built on it change over time. If an instruction here no longer matches what you are seeing, please report it or open a [pull request](https://github.com/modcommunity/how-to-install-mods-in-boneworks/pulls) on this guide's GitHub repository.
 
